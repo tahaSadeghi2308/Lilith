@@ -20,23 +20,41 @@ const ICONS = {
 };
 
 const CHECK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="#1a140a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>`;
+const WARN_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.9 18.3a1.8 1.8 0 0 0 1.6 2.7h17a1.8 1.8 0 0 0 1.6-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/></svg>`;
+const ERROR_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9 9l6 6M15 9l-6 6"/></svg>`;
+
 
 let TOOLS = [];
 let selected = new Set();
 let busy = false;
+let lastAction = 'install';
+
+const pages = {
+  welcome: document.getElementById('page-welcome'),
+  select: document.getElementById('page-select'),
+  progress: document.getElementById('page-progress'),
+  done: document.getElementById('page-done'),
+};
 
 const els = {
   toolList: document.getElementById('toolList'),
   selectAllBtn: document.getElementById('selectAllBtn'),
   installBtn: document.getElementById('installBtn'),
   uninstallBtn: document.getElementById('uninstallBtn'),
-  exitBtn: document.getElementById('exitBtn'),
+  startBtn: document.getElementById('startBtn'),
+  backToWelcomeBtn: document.getElementById('backToWelcomeBtn'),
+  backToSelectBtn: document.getElementById('backToSelectBtn'),
+  exitBtnSelect: document.getElementById('exitBtnSelect'),
+  exitBtnDone: document.getElementById('exitBtnDone'),
   statusText: document.getElementById('statusText'),
   progressFill: document.getElementById('progressFill'),
   logView: document.getElementById('logView'),
   modeBadge: document.getElementById('modeBadge'),
   modeBadgeText: document.getElementById('modeBadgeText'),
   toastRoot: document.getElementById('toastRoot'),
+  doneIcon: document.getElementById('doneIcon'),
+  doneTitle: document.getElementById('doneTitle'),
+  doneSummary: document.getElementById('doneSummary'),
 };
 
 init();
@@ -58,7 +76,20 @@ async function init() {
   els.selectAllBtn.addEventListener('click', onSelectAllClick);
   els.installBtn.addEventListener('click', () => startBatch('install'));
   els.uninstallBtn.addEventListener('click', () => startBatch('uninstall'));
-  els.exitBtn.addEventListener('click', () => window.api.closeWindow());
+
+  els.startBtn.addEventListener('click', () => goToPage('select'));
+  els.backToWelcomeBtn.addEventListener('click', () => goToPage('welcome'));
+  els.backToSelectBtn.addEventListener('click', () => goToPage('select'));
+  els.exitBtnSelect.addEventListener('click', () => window.api.closeWindow());
+  els.exitBtnDone.addEventListener('click', () => window.api.closeWindow());
+
+  goToPage('welcome');
+}
+
+function goToPage(name) {
+  for (const key of Object.keys(pages)) {
+    pages[key].hidden = key !== name;
+  }
 }
 
 function renderToolList() {
@@ -133,9 +164,11 @@ async function startBatch(action) {
     if (!ok) return;
   }
 
+  lastAction = action;
   setBusy(true);
   clearLog();
   setProgress(0, 'آماده‌سازی ...');
+  goToPage('progress');
 
   await window.api.runBatch(action, packages);
   setBusy(false);
@@ -145,7 +178,6 @@ function setBusy(v) {
   busy = v;
   els.installBtn.disabled = v;
   els.uninstallBtn.disabled = v;
-  els.exitBtn.disabled = v;
   els.selectAllBtn.disabled = v;
   document.body.style.cursor = v ? 'progress' : 'default';
 }
@@ -154,18 +186,29 @@ function handleDone(result) {
   const { ok, failed = [], removed, message } = result || {};
 
   if (message) {
-    showToast(message, 'error');
+    showDonePage('error', 'کار متوقف شد', message);
     return;
   }
 
   if (ok) {
-    const text = removed
+    const title = removed ? 'حذف با موفقیت انجام شد' : 'کار به پایان رسید';
+    const summary = removed
       ? 'موارد انتخاب‌شده با موفقیت حذف شدند.'
-      : 'همه ابزارها با موفقیت نصب شدند. برای فعال شدن دستورات، ترمینال را دوباره باز کنید.';
-    showToast(text, 'success');
+      : 'همه‌ی ابزارهای انتخاب‌شده با موفقیت آماده شدند. برای فعال شدن دستورات، ترمینال را دوباره باز کنید.';
+    showDonePage('success', title, summary);
   } else {
-    showToast('موارد زیر با خطا مواجه شدند: ' + failed.join('، '), 'warn');
+    const summary = `موارد زیر با خطا مواجه شدند: ${failed.join('، ')}`;
+    showDonePage('warn', 'کار با چند خطا به پایان رسید', summary);
   }
+}
+
+function showDonePage(kind, title, summary) {
+  const iconMap = { success: CHECK_ICON, warn: WARN_ICON, error: ERROR_ICON };
+  els.doneIcon.className = `done-icon done-icon-${kind}`;
+  els.doneIcon.innerHTML = iconMap[kind] || CHECK_ICON;
+  els.doneTitle.textContent = title;
+  els.doneSummary.textContent = summary;
+  goToPage('done');
 }
 
 function clearLog() {

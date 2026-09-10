@@ -2,17 +2,20 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self';" />
-  <title>آرتا</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:;" />
+  <title>Gandalf — کارگاه ابزار توسعه</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app">
 
     <header class="app-header">
-      <div class="header-text">
-        <h1>کارگاه ابزار توسعه</h1>
-        <p class="subtitle">نصب و حذف ابزارهای ساخت نرم‌افزار، با استفاده از Scoop</p>
+      <div class="brand">
+        <img src="assets/logo-40.png" alt="Gandalf" class="brand-logo" />
+        <div class="header-text">
+          <h1>Gandalf</h1>
+          <p class="subtitle">دستیار نصب ابزارهای توسعه برای ویندوز</p>
+        </div>
       </div>
       <div id="modeBadge" class="mode-badge" hidden>
         <span class="mode-dot"></span>
@@ -20,24 +23,77 @@
       </div>
     </header>
 
-    <main class="app-body">
-
-      <section class="tools-panel" aria-label="فهرست ابزارها">
-        <div class="panel-heading">
-          <h2>ابزارها</h2>
-          <button id="selectAllBtn" class="link-btn" type="button">انتخاب همه</button>
+    <section class="page page-welcome" id="page-welcome">
+      <div class="frame welcome-card">
+        <div class="welcome-banner">
+          <img src="assets/banner-portal.svg" alt="" class="banner-img" />
+          <img src="assets/logo-160.png" alt="Gandalf" class="welcome-logo" />
         </div>
-
-        <ul id="toolList" class="tool-list"></ul>
-
-        <div class="tools-footer">
-          <p class="hint">ابزاری که از قبل نصب باشد، به‌صورت خودکار رد می‌شود.</p>
+        <div class="welcome-body">
+          <p class="eyebrow"><img class="sigil" src="assets/sigil.svg" alt="" /></p>
+          <h2 class="welcome-title">به Gandalf خوش آمدید</h2>
+          <p class="tagline">همراه شما برای آماده‌سازی محیط توسعه در ویندوز</p>
+          <p class="welcome-desc">
+            Gandalf مثل یک راهنمای قدیمی و امانت‌دار، ابزارهای اصلی برنامه‌نویسی —
+            Git، Make، CMake و کامپایلر GCC — را برای شما فراهم می‌کند.
+            کافی است ابزارهای موردنیازتان را انتخاب کنید؛ بقیه‌ی کار را با استفاده از
+            Scoop و بدون دردسرهای معمول نصب دستی، به این جادوگر بسپارید.
+          </p>
+          <button id="startBtn" class="btn btn-primary btn-lg" type="button">آغاز سفر</button>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="console-panel" aria-label="گزارش عملیات">
+    <section class="page page-select" id="page-select" hidden>
+      <div class="page-banner page-banner-thin">
+        <img src="assets/banner-portal.svg" alt="" class="banner-img" />
+        <div class="page-banner-text">
+          <p class="eyebrow"><img class="sigil" src="assets/sigil.svg" alt="" /></p>
+          <h2>انتخاب ابزارها</h2>
+          <p class="page-banner-sub">هر ابزاری را که لازم دارید نشان کنید تا Gandalf آن را برایتان آماده کند</p>
+        </div>
+      </div>
+
+      <div class="select-body">
+        <section class="tools-panel frame" aria-label="فهرست ابزارها">
+          <div class="panel-heading">
+            <h3>ابزارها</h3>
+            <button id="selectAllBtn" class="link-btn" type="button">انتخاب همه</button>
+          </div>
+
+          <ul id="toolList" class="tool-list"></ul>
+
+          <div class="tools-footer">
+            <p class="hint">ابزاری که از قبل نصب باشد، به‌صورت خودکار رد می‌شود.</p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="app-footer">
+        <div class="footer-group">
+          <button id="backToWelcomeBtn" class="btn btn-ghost" type="button">بازگشت</button>
+          <button id="exitBtnSelect" class="btn btn-ghost" type="button">خروج</button>
+        </div>
+        <div class="footer-group">
+          <button id="uninstallBtn" class="btn btn-danger-outline" type="button">حذف موارد انتخاب‌شده</button>
+          <button id="installBtn" class="btn btn-primary" type="button">نصب موارد انتخاب‌شده</button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="page page-progress" id="page-progress" hidden>
+      <div class="page-banner page-banner-thin">
+        <img src="assets/banner-portal.svg" alt="" class="banner-img" />
+        <div class="page-banner-text">
+          <p class="eyebrow"><img class="sigil" src="assets/sigil.svg" alt="" /></p>
+          <h2>طلسم در حال اجراست</h2>
+          <p class="page-banner-sub">لطفاً شکیبا باشید تا Gandalf کار را به پایان برساند</p>
+        </div>
+      </div>
+
+      <section class="console-panel frame" aria-label="گزارش عملیات">
         <div class="panel-heading">
-          <h2>گزارش عملیات</h2>
+          <h3>گزارش عملیات</h3>
           <span id="statusText" class="status-text">آماده</span>
         </div>
 
@@ -47,14 +103,22 @@
 
         <pre id="logView" class="log-view" dir="ltr"><span class="log-placeholder">گزارش عملیات اینجا نمایش داده می‌شود...</span></pre>
       </section>
+    </section>
 
-    </main>
+    <section class="page page-done" id="page-done" hidden>
+      <div class="frame done-card">
+        <div id="doneIcon" class="done-icon done-icon-success">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>
+        </div>
+        <h2 id="doneTitle" class="done-title">کار به پایان رسید</h2>
+        <p id="doneSummary" class="done-summary">همه‌ی ابزارهای انتخاب‌شده با موفقیت آماده شدند.</p>
 
-    <footer class="app-footer">
-      <button id="exitBtn" class="btn btn-ghost" type="button">خروج</button>
-      <button id="uninstallBtn" class="btn btn-danger-outline" type="button">حذف موارد انتخاب‌شده</button>
-      <button id="installBtn" class="btn btn-primary" type="button">نصب موارد انتخاب‌شده</button>
-    </footer>
+        <footer class="done-actions">
+          <button id="backToSelectBtn" class="btn btn-ghost" type="button">بازگشت به ابزارها</button>
+          <button id="exitBtnDone" class="btn btn-primary" type="button">خروج</button>
+        </footer>
+      </div>
+    </section>
 
   </div>
 

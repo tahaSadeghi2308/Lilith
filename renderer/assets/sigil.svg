@@ -1,0 +1,10 @@
+<svg viewBox="0 0 60 16" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  <g fill="none" stroke="#e3a542" stroke-width="1">
+    <line x1="0" y1="8" x2="22" y2="8" stroke-opacity="0.55"/>
+    <line x1="38" y1="8" x2="60" y2="8" stroke-opacity="0.55"/>
+  </g>
+  <g fill="#e3a542">
+    <path d="M30 2 L33 8 L30 14 L27 8 Z"/>
+    <circle cx="30" cy="8" r="1.4" fill="#0b0e15"/>
+  </g>
+</svg>

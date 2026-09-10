@@ -20,11 +20,12 @@ let mainWindow = null;
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 980,
-    height: 720,
+    height: 760,
     minWidth: 860,
-    minHeight: 620,
-    backgroundColor: '#14171c',
-    title: 'نصب‌کننده ابزارهای توسعه',
+    minHeight: 660,
+    backgroundColor: '#0a0d14',
+    title: 'Gandalf — کارگاه ابزار توسعه',
+    icon: path.join(__dirname, 'renderer', 'assets', 'app-icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
