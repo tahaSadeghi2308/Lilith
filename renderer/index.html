@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self';" />
+  <title>آرتا</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <div class="header-text">
+        <h1>کارگاه ابزار توسعه</h1>
+        <p class="subtitle">نصب و حذف ابزارهای ساخت نرم‌افزار، با استفاده از Scoop</p>
+      </div>
+      <div id="modeBadge" class="mode-badge" hidden>
+        <span class="mode-dot"></span>
+        <span id="modeBadgeText">حالت پیش‌نمایش</span>
+      </div>
+    </header>
+
+    <main class="app-body">
+
+      <section class="tools-panel" aria-label="فهرست ابزارها">
+        <div class="panel-heading">
+          <h2>ابزارها</h2>
+          <button id="selectAllBtn" class="link-btn" type="button">انتخاب همه</button>
+        </div>
+
+        <ul id="toolList" class="tool-list"></ul>
+
+        <div class="tools-footer">
+          <p class="hint">ابزاری که از قبل نصب باشد، به‌صورت خودکار رد می‌شود.</p>
+        </div>
+      </section>
+
+      <section class="console-panel" aria-label="گزارش عملیات">
+        <div class="panel-heading">
+          <h2>گزارش عملیات</h2>
+          <span id="statusText" class="status-text">آماده</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width:0%"></div>
+        </div>
+
+        <pre id="logView" class="log-view" dir="ltr"><span class="log-placeholder">گزارش عملیات اینجا نمایش داده می‌شود...</span></pre>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <button id="exitBtn" class="btn btn-ghost" type="button">خروج</button>
+      <button id="uninstallBtn" class="btn btn-danger-outline" type="button">حذف موارد انتخاب‌شده</button>
+      <button id="installBtn" class="btn btn-primary" type="button">نصب موارد انتخاب‌شده</button>
+    </footer>
+
+  </div>
+
+  <div id="toastRoot" class="toast-root"></div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "devtools-installer",
+  "productName": "نصب‌کننده ابزارهای توسعه",
+  "version": "0.1.0",
+  "description": "GUI installer for dev tools (git, cmake, make, gcc) via Scoop",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.7.7"
+  },
+  "allowScripts": [
+    "electron"
+  ]
+}
