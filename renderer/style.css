@@ -311,8 +311,13 @@ body {
   color: var(--text-dim);
 }
 
+.welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .btn-lg {
-  align-self: flex-start;
   padding: 13px 30px;
   font-size: 14px;
 }
@@ -542,7 +547,6 @@ body {
 .log-line-head { color: var(--arcane-strong); }
 
 /* ---------- Done page ---------- */
-.page-done { justify-content: center; }
 
 .done-card {
   max-width: 480px;

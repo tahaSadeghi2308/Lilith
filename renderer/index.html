@@ -26,7 +26,7 @@
     <section class="page page-welcome" id="page-welcome">
       <div class="frame welcome-card">
         <div class="welcome-banner">
-          <img src="assets/banner-portal.svg" alt="" class="banner-img" />
+          <img src="assets/banner-welcome.jpg" alt="" class="banner-img" />
           <img src="assets/logo-160.png" alt="Gandalf" class="welcome-logo" />
         </div>
         <div class="welcome-body">
@@ -39,14 +39,17 @@
             کافی است ابزارهای موردنیازتان را انتخاب کنید؛ بقیه‌ی کار را با استفاده از
             Scoop و بدون دردسرهای معمول نصب دستی، به این جادوگر بسپارید.
           </p>
-          <button id="startBtn" class="btn btn-primary btn-lg" type="button">آغاز سفر</button>
+          <div class="welcome-actions">
+            <button id="startBtn" class="btn btn-primary btn-lg" type="button">آغاز سفر</button>
+            <button id="exitBtnWelcome" class="btn btn-ghost" type="button">خروج</button>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="page page-select" id="page-select" hidden>
       <div class="page-banner page-banner-thin">
-        <img src="assets/banner-portal.svg" alt="" class="banner-img" />
+        <img src="assets/banner-select.jpg" alt="" class="banner-img" />
         <div class="page-banner-text">
           <p class="eyebrow"><img class="sigil" src="assets/sigil.svg" alt="" /></p>
           <h2>انتخاب ابزارها</h2>
@@ -83,7 +86,7 @@
 
     <section class="page page-progress" id="page-progress" hidden>
       <div class="page-banner page-banner-thin">
-        <img src="assets/banner-portal.svg" alt="" class="banner-img" />
+        <img src="assets/banner-progress.jpg" alt="" class="banner-img" />
         <div class="page-banner-text">
           <p class="eyebrow"><img class="sigil" src="assets/sigil.svg" alt="" /></p>
           <h2>طلسم در حال اجراست</h2>
@@ -106,6 +109,9 @@
     </section>
 
     <section class="page page-done" id="page-done" hidden>
+      <div class="page-banner page-banner-thin">
+        <img src="assets/banner-done.jpg" alt="" class="banner-img" />
+      </div>
       <div class="frame done-card">
         <div id="doneIcon" class="done-icon done-icon-success">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6"/></svg>

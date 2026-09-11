@@ -42,6 +42,7 @@ const els = {
   installBtn: document.getElementById('installBtn'),
   uninstallBtn: document.getElementById('uninstallBtn'),
   startBtn: document.getElementById('startBtn'),
+  exitBtnWelcome: document.getElementById('exitBtnWelcome'),
   backToWelcomeBtn: document.getElementById('backToWelcomeBtn'),
   backToSelectBtn: document.getElementById('backToSelectBtn'),
   exitBtnSelect: document.getElementById('exitBtnSelect'),
@@ -78,6 +79,7 @@ async function init() {
   els.uninstallBtn.addEventListener('click', () => startBatch('uninstall'));
 
   els.startBtn.addEventListener('click', () => goToPage('select'));
+  els.exitBtnWelcome.addEventListener('click', () => window.api.closeWindow());
   els.backToWelcomeBtn.addEventListener('click', () => goToPage('welcome'));
   els.backToSelectBtn.addEventListener('click', () => goToPage('select'));
   els.exitBtnSelect.addEventListener('click', () => window.api.closeWindow());
