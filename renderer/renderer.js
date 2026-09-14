@@ -13,7 +13,7 @@ const ICONS = {
     <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"/>
     <path d="M4 7.5 12 12l8-4.5M12 12v9"/>
   </svg>`,
-  gcc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  mingw: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
     <rect x="3" y="4.5" width="18" height="15" rx="2"/>
     <path d="M7 9.5 10.5 12 7 14.5M12.5 15h4.5"/>
   </svg>`,

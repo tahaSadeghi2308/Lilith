@@ -218,7 +218,7 @@ ipcMain.handle('run-batch', async (event, { action, packages }) => {
   const log = (text) => send('log', text);
 
   if (action === 'install') {
-    const total = packages.length + 1;
+    const total = packages.length + 2;
     let step = 0;
 
     send('progress', { percent: 2, status: 'بررسی وجود Scoop ...' });
@@ -241,9 +241,18 @@ ipcMain.handle('run-batch', async (event, { action, packages }) => {
     }
 
     step++;
-    send('progress', { percent: Math.floor((100 * step) / total), status: 'Scoop آماده است' });
-
+    send('progress', { percent: Math.floor((100 * step) / total), status: 'بررسی Git ...' });
+    log('[*] scoop install git\n');
+    const gitOk = await scoopAction('install', 'git', log);
     const failed = [];
+    if (gitOk) log('[+] git آماده است.\n');
+    else {
+      log('[-] نصب git ناموفق بود.\n');
+      failed.push('git');
+    }
+    step++;
+    send('progress', { percent: Math.floor((100 * step) / total), status: 'پایان git' });
+
     for (const pkg of packages) {
       send('progress', { percent: Math.floor((100 * step) / total), status: `در حال نصب ${pkg} ...` });
       log(`[*] scoop install ${pkg}\n`);
