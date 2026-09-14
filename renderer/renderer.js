@@ -50,8 +50,6 @@ const els = {
   statusText: document.getElementById('statusText'),
   progressFill: document.getElementById('progressFill'),
   logView: document.getElementById('logView'),
-  modeBadge: document.getElementById('modeBadge'),
-  modeBadgeText: document.getElementById('modeBadgeText'),
   toastRoot: document.getElementById('toastRoot'),
   doneIcon: document.getElementById('doneIcon'),
   doneTitle: document.getElementById('doneTitle'),
@@ -61,11 +59,7 @@ const els = {
 init();
 
 async function init() {
-  const mode = await window.api.getMode();
-  if (mode.preview) {
-    els.modeBadge.hidden = false;
-    els.modeBadgeText.textContent = 'حالت پیش‌نمایش — بدون تغییر واقعی روی سیستم';
-  }
+  await window.api.getMode();
 
   TOOLS = await window.api.getTools();
   renderToolList();

@@ -171,61 +171,24 @@ async function simInstallScoop(onLog) {
 
 async function simScoopAction(action, pkg, onLog) {
   await sleep(300);
-    if (action === 'install') {
-      const total = packages.length + 2;
-      let step = 0;
-
-      send('progress', { percent: 2, status: 'بررسی وجود Scoop ...' });
-      log('=== شروع نصب: ' + packages.join('، ') + ' ===\n');
-
-      let hasScoop = await checkScoop(log);
-      if (!hasScoop) {
-        log('[!] Scoop یافت نشد - در حال نصب ...\n');
-        send('progress', { percent: 5, status: 'در حال نصب Scoop ...' });
-        const ok = await installScoop(log);
-        if (!ok) {
-          log('[-] نصب Scoop ناموفق بود.\n');
-          send('progress', { percent: 0, status: 'خطا در نصب Scoop' });
-          send('done', { ok: false, failed: [], message: 'نصب Scoop ناموفق بود.' });
-          return;
-        }
-        log('[+] Scoop با موفقیت نصب شد.\n');
-      } else {
-        log('[+] Scoop از قبل نصب است.\n');
-      }
-
-      step++;
-      send('progress', { percent: Math.floor((100 * step) / total), status: 'Scoop آماده است' });
-
-      send('progress', { percent: Math.floor((100 * step) / total), status: 'بررسی Git ...' });
-      log('[*] scoop install git\n');
-      const gitOk = await scoopAction('install', 'git', log);
-      const failed = [];
-      if (gitOk) log('[+] git آماده است.\n');
-      else {
-        log('[-] نصب git ناموفق بود.\n');
-        failed.push('git');
-      }
-      step++;
-      send('progress', { percent: Math.floor((100 * step) / total), status: 'پایان git' });
-
-      for (const pkg of packages) {
-        send('progress', { percent: Math.floor((100 * step) / total), status: `در حال نصب ${pkg} ...` });
-        log(`[*] scoop install ${pkg}\n`);
-        const ok = await scoopAction('install', pkg, log);
-        if (ok) log(`[+] ${pkg} نصب شد.\n`);
-        else {
-          log(`[-] ${pkg} نصب نشد.\n`);
-          failed.push(pkg);
-        }
-        step++;
-        send('progress', { percent: Math.floor((100 * step) / total), status: `پایان ${pkg}` });
-      }
-
-      send('progress', { percent: 100, status: 'عملیات به پایان رسید' });
-      send('done', { ok: failed.length === 0, failed, message: null });
-      return;
+  if (action === 'install') {
+    if (simState.installedPkgs.has(pkg)) {
+      onLog(`'${pkg}' is already installed.\n`);
+      await sleep(300);
+      return true;
     }
+    onLog(`Installing '${pkg}' (64bit) ...\n`);
+    await sleep(600);
+    onLog(`Downloading new version of '${pkg}' ...\n`);
+    await sleep(1000 + Math.random() * 700);
+    onLog(`Checking hash of ${pkg}.zip ... ok.\n`);
+    await sleep(400);
+    onLog(`Linking ~\\scoop\\apps\\${pkg}\\current => ~\\scoop\\apps\\${pkg}\\current\n`);
+    await sleep(300);
+    onLog(`'${pkg}' (latest) was installed successfully!\n`);
+    simState.installedPkgs.add(pkg);
+    return true;
+  }
 
   if (action === 'uninstall') {
     if (!simState.installedPkgs.has(pkg)) {
