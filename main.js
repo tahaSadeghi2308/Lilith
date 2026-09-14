@@ -48,7 +48,7 @@ app.on('activate', () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow();
 });
 
-function runPowerShell(scriptText, onLog) {
+function runPowerShell(scriptText, onLog, onDlProgress) {
   return new Promise((resolve) => {
     const child = spawn(
       'powershell.exe',
@@ -56,15 +56,30 @@ function runPowerShell(scriptText, onLog) {
       { windowsHide: true }
     );
 
-    child.stdout.on('data', (d) => onLog(d.toString('utf8')));
-    child.stderr.on('data', (d) => onLog(d.toString('utf8')));
+    let buffer = '';
+    const handleChunk = (data) => {
+      buffer += data.toString('utf8');
+      const parts = buffer.split(/\r\n|\r|\n/);
+      buffer = parts.pop();
+      for (const part of parts) {
+        const match = part.match(/(\d{1,3})\s*%/);
+        if (onDlProgress && match) onDlProgress(Math.min(100, Number(match[1])));
+        else if (part.length > 0) onLog(part + '\n');
+      }
+    };
+
+    child.stdout.on('data', handleChunk);
+    child.stderr.on('data', handleChunk);
 
     child.on('error', (err) => {
       onLog(`[خطا در اجرای PowerShell] ${err.message}\n`);
       resolve(1);
     });
 
-    child.on('close', (code) => resolve(code ?? 1));
+    child.on('close', (code) => {
+      if (buffer.length > 0) onLog(buffer + '\n');
+      resolve(code ?? 1);
+    });
   });
 }
 
@@ -124,8 +139,8 @@ exit 1
   return code === 0;
 }
 
-async function scoopAction(action, pkg, onLog) {
-  if (PREVIEW_MODE) return simScoopAction(action, pkg, onLog);
+async function scoopAction(action, pkg, onLog, onDlProgress) {
+  if (PREVIEW_MODE) return simScoopAction(action, pkg, onLog, onDlProgress);
 
   const script = `${scoopEnvPrelude()}
 $shim = "${path.join(SCOOP_ROOT, 'shims', 'scoop.cmd')}"
@@ -139,7 +154,7 @@ if (Test-Path "${SCOOP_PS1}") {
 }
 exit $LASTEXITCODE
 `;
-  const code = await runPowerShell(script, onLog);
+  const code = await runPowerShell(script, onLog, onDlProgress);
   return code === 0;
 }
 
@@ -169,7 +184,7 @@ async function simInstallScoop(onLog) {
   return true;
 }
 
-async function simScoopAction(action, pkg, onLog) {
+async function simScoopAction(action, pkg, onLog, onDlProgress) {
   await sleep(300);
   if (action === 'install') {
     if (simState.installedPkgs.has(pkg)) {
@@ -178,9 +193,13 @@ async function simScoopAction(action, pkg, onLog) {
       return true;
     }
     onLog(`Installing '${pkg}' (64bit) ...\n`);
-    await sleep(600);
+    await sleep(500);
     onLog(`Downloading new version of '${pkg}' ...\n`);
-    await sleep(1000 + Math.random() * 700);
+    const steps = 14 + Math.floor(Math.random() * 8);
+    for (let i = 1; i <= steps; i++) {
+      await sleep(140 + Math.random() * 120);
+      if (onDlProgress) onDlProgress(Math.round((i / steps) * 100));
+    }
     onLog(`Checking hash of ${pkg}.zip ... ok.\n`);
     await sleep(400);
     onLog(`Linking ~\\scoop\\apps\\${pkg}\\current => ~\\scoop\\apps\\${pkg}\\current\n`);
@@ -241,22 +260,29 @@ ipcMain.handle('run-batch', async (event, { action, packages }) => {
     }
 
     step++;
-    send('progress', { percent: Math.floor((100 * step) / total), status: 'بررسی Git ...' });
+    const gitFrom = Math.floor((100 * (step - 1)) / total);
+    const gitTo = Math.floor((100 * step) / total);
+    send('progress', { percent: gitFrom, status: 'بررسی Git ...' });
     log('[*] scoop install git\n');
-    const gitOk = await scoopAction('install', 'git', log);
+    const gitOk = await scoopAction('install', 'git', log, (p) => {
+      send('progress', { percent: gitFrom + Math.round(((gitTo - gitFrom) * p) / 100), status: `در حال دانلود git ... ${p}%` });
+    });
     const failed = [];
     if (gitOk) log('[+] git آماده است.\n');
     else {
       log('[-] نصب git ناموفق بود.\n');
       failed.push('git');
     }
-    step++;
-    send('progress', { percent: Math.floor((100 * step) / total), status: 'پایان git' });
+    send('progress', { percent: gitTo, status: 'پایان git' });
 
     for (const pkg of packages) {
-      send('progress', { percent: Math.floor((100 * step) / total), status: `در حال نصب ${pkg} ...` });
+      const pkgFrom = Math.floor((100 * step) / total);
+      const pkgTo = Math.floor((100 * (step + 1)) / total);
+      send('progress', { percent: pkgFrom, status: `در حال نصب ${pkg} ...` });
       log(`[*] scoop install ${pkg}\n`);
-      const ok = await scoopAction('install', pkg, log);
+      const ok = await scoopAction('install', pkg, log, (p) => {
+        send('progress', { percent: pkgFrom + Math.round(((pkgTo - pkgFrom) * p) / 100), status: `در حال دانلود ${pkg} ... ${p}%` });
+      });
       if (ok) log(`[+] ${pkg} نصب شد.\n`);
       else {
         log(`[-] ${pkg} نصب نشد.\n`);
