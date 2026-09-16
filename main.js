@@ -23,7 +23,7 @@ function createWindow() {
     minWidth: 860,
     minHeight: 660,
     backgroundColor: '#0a0507',
-    title: 'Lilith — دوست تاریک شما',
+    title: 'Lilith',
     icon: path.join(__dirname, 'renderer', 'assets', 'app-icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {

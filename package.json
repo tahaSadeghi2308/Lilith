@@ -1,15 +1,31 @@
 {
-  "name": "devtools-installer",
-  "productName": "نصب‌کننده ابزارهای توسعه",
-  "version": "0.1.0",
+  "name": "Lilith",
+  "productName": "Dark helper friend of you",
+  "version": "1.0.0",
   "description": "GUI installer for dev tools (git, cmake, make, gcc) via Scoop",
   "main": "main.js",
   "private": true,
   "scripts": {
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.lilith.devtools",
+    "productName": "Lilith",
+    "win": {
+      "target": "portable",
+      "icon": "renderer/assets/app-icon.ico"
+    },
+    "portable": {
+      "artifactName": "Lilith-Portable-${version}.exe"
+    },
+    "directories": {
+      "output": "dist"
+    }
   },
   "devDependencies": {
-    "electron": "^31.7.7"
+    "electron": "^31.7.7",
+    "electron-builder": "^26.15.3"
   },
   "allowScripts": [
     "electron"

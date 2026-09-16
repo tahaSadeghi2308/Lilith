@@ -196,7 +196,8 @@ body {
   flex-shrink: 0;
   border: 1px solid var(--border-soft);
 }
-.page-banner-thin { height: 118px; }
+.page-banner-tools { aspect-ratio: 4 / 1; }
+.page-banner-epilogue { aspect-ratio: 40 / 7; }
 .page-banner .banner-img {
   position: absolute;
   inset: 0;
@@ -212,7 +213,7 @@ body {
   flex-direction: column;
   justify-content: center;
   padding: 0 22px;
-  background: linear-gradient(90deg, rgba(10, 5, 7, 0.78) 0%, rgba(10, 5, 7, 0.3) 65%, transparent 100%);
+  background: linear-gradient(to left, rgba(10, 5, 7, 0.94) 0%, rgba(10, 5, 7, 0.6) 45%, transparent 100%);
 }
 .page-banner-text h2 {
   margin: 0 0 4px;
@@ -220,11 +221,13 @@ body {
   font-weight: 700;
   color: var(--blood-strong);
   font-family: 'Georgia', 'Vazirmatn', serif;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 22px rgba(0, 0, 0, 0.55);
 }
 .page-banner-sub {
   margin: 0;
   font-size: 12px;
   color: var(--text-dim);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
 }
 
 /* ---------- Welcome page ---------- */
