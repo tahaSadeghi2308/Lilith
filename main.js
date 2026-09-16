@@ -22,8 +22,8 @@ function createWindow() {
     height: 760,
     minWidth: 860,
     minHeight: 660,
-    backgroundColor: '#0a0d14',
-    title: 'Gandalf — کارگاه ابزار توسعه',
+    backgroundColor: '#0a0507',
+    title: 'Lilith — دوست تاریک شما',
     icon: path.join(__dirname, 'renderer', 'assets', 'app-icon.ico'),
     autoHideMenuBar: true,
     webPreferences: {
